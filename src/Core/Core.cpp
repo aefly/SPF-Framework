@@ -376,17 +376,18 @@ void Core::FullShutdown() {
   m_logger->Info("-> [Shutdown] Step 2/7: Unloading plugins...");
   PluginManager::GetInstance().UnloadAllPlugins();
 
-  // Step 3: Shutdown session-based managers.
-  m_logger->Info("-> [Shutdown] Step 3/7: Shutting down session managers...");
-  ShutdownManagers();
-
-  // Step 4: Shutdown renderer backend and UI.
+  // Step 3: Shutdown renderer backend and UI.
+  // Before the managers, as in Reset(): the UI is still connected to their signals.
   // Same dangling-pointer contract as in Reset(): clear it before the
   // renderer dies, the singleton outlives the object.
   UIManager::GetInstance().SetRenderer(nullptr);
-  m_logger->Info("-> [Shutdown] Step 4/7: Shutting down Renderer and UI...");
+  m_logger->Info("-> [Shutdown] Step 3/7: Shutting down Renderer and UI...");
   m_renderer.reset();
   ShutdownUI();
+
+  // Step 4: Shutdown session-based managers.
+  m_logger->Info("-> [Shutdown] Step 4/7: Shutting down session managers...");
+  ShutdownManagers();
 
   // Step 5: Shutdown game-specific services provided by the SDK.
   m_logger->Info("-> [Shutdown] Step 5/7: Shutting down SDK services...");

@@ -253,6 +253,15 @@ void UIManager::Shutdown() {
   m_wasShellVisibleLastFrame = false;
   m_isMouseControlOverridden = false;
   m_notificationWindow.reset();
+
+  // This singleton outlives the EventManager and the CommunicationManager: a sink still
+  // connected when they are gone would disconnect from freed memory. The popups hold sinks
+  // too. Init() and Initialize() recreate them all.
+  m_keyCapturePopup.reset();
+  m_bindingDetailsPopup.reset();
+  m_onPluginDidLoadSink.reset();
+  m_onPluginWillBeUnloadedSink.reset();
+  m_onReleaseNotesReceivedSink.reset();
   m_onPluginUpdateAvailableSink.reset();
 }
 
