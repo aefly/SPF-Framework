@@ -2,6 +2,7 @@
 
 #include "SPF/Data/GameData/GameDataCameraService.hpp"
 #include "SPF/Data/GameData/ManagerCoreService.hpp"
+#include "SPF/GameCamera/GameCameraManager.hpp"
 #include "SPF/Hooks/CameraHooks.hpp"
 #include "SPF/Logging/LoggerFactory.hpp"
 #include "SPF/Utils/PatternFinder.hpp"
@@ -148,6 +149,11 @@ void GameCameraInterior::WriteRollField() {
   *reinterpret_cast<float*>(reinterpret_cast<uintptr_t>(m_pCameraObject) + rollOffset) = value;
 }
 
+bool GameCameraInterior::IsCameraObjectLive() const {
+  // The live object is 0 once the world-scoped services are reset for a reload.
+  return m_pCameraObject && GameCameraManager::GetInstance().GetLiveCameraObject(GetType()) == reinterpret_cast<uintptr_t>(m_pCameraObject);
+}
+
 void GameCameraInterior::ApplyRollMode(RollMode mode) {
   auto& gameData = Data::GameData::GameDataCameraService::GetInstance();
   if (mode != RollMode::Game) {
@@ -171,7 +177,9 @@ void GameCameraInterior::ApplyRollMode(RollMode mode) {
 
   // Back to the game's roll, which would otherwise keep ours on the frames the game writes
   // none: its own last value when we were adding to it, the vanilla 0 when pinning.
-  if (mode == RollMode::Game && m_pCameraObject) {
+  // Only while the game still uses this camera: on a world reload or a truck switch it is
+  // already freed, and writing to it would crash the game.
+  if (mode == RollMode::Game && IsCameraObjectLive()) {
     auto rollOffset = gameData.GetInteriorRollOffset();
     if (rollOffset) *reinterpret_cast<float*>(reinterpret_cast<uintptr_t>(m_pCameraObject) + rollOffset) = m_rollMode == RollMode::Additive ? *RollBaseSlot() : 0.0f;
   }

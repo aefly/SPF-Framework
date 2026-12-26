@@ -240,6 +240,8 @@ class GameCameraInterior : public IGameCamera {
   CodePatch m_rollPatches[2];
   RollMode m_rollMode = RollMode::Game;
   RollMode WantedRollMode() const;
+  // Whether the game still uses m_pCameraObject, rather than having freed or replaced it.
+  bool IsCameraObjectLive() const;
   void ApplyRollMode(RollMode mode);
   // Writes the roll the current mode wants into the camera.
   void WriteRollField();
