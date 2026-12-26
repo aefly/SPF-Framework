@@ -77,7 +77,7 @@ void Style::ApplyGameStyle(float scaleFactor) {
   style.Colors[ImGuiCol_PlotHistogramHovered] = ImVec4(1.00f, 0.60f, 0.00f, 1.00f);
   style.Colors[ImGuiCol_TextSelectedBg] = ImVec4(0.22f, 0.27f, 0.36f, 0.50f);
   style.Colors[ImGuiCol_DragDropTarget] = ImVec4(1.00f, 1.00f, 0.00f, 0.90f);
-  style.Colors[ImGuiCol_NavHighlight] = ImVec4(0.22f, 0.27f, 0.36f, 1.00f);
+  style.Colors[ImGuiCol_NavCursor] = ImVec4(0.22f, 0.27f, 0.36f, 1.00f);
   style.Colors[ImGuiCol_NavWindowingHighlight] = ImVec4(1.00f, 1.00f, 1.00f, 0.70f);
   style.Colors[ImGuiCol_NavWindowingDimBg] = ImVec4(0.80f, 0.80f, 0.80f, 0.20f);
   style.Colors[ImGuiCol_ModalWindowDimBg] = ImVec4(0.20f, 0.20f, 0.20f, 0.35f);

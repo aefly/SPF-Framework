@@ -79,7 +79,7 @@ FetchContent_Declare(
 FetchContent_Declare(
     imgui
     GIT_REPOSITORY https://github.com/ocornut/imgui.git
-    GIT_TAG docking # Use the docking branch
+    GIT_TAG 5635ee045a44345c42ab906d341018a3123568a6 # docking branch, 1.93.2 WIP (pinned: the branch moves and breaks the build)
 )
 
 # Declare MinHook dependency
